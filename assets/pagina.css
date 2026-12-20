@@ -1,0 +1,2712 @@
+/* ============================================================
+   Estilos compartidos por las páginas de servicio.
+   La home mantiene su CSS embebido (está muy acoplado a su
+   estructura); estas páginas comparten un archivo para que se vea
+   todo igual y se descargue una sola vez.
+
+   Los tokens NO viven aquí. Están en assets/tokens.css, que cargan las
+   veinticuatro páginas del sitio y también el Panel Pro. Esta línea decía
+   "Tokens copiados de index.html — si cambian allá, cambiar aquí", que era
+   exactamente la instrucción que produjo cinco copias divergentes y tres
+   bugs de render invisibles.
+   ============================================================ */
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(/kaiva-blogs-vista/assets/fonts/inter-latin-var.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Inter Tight';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(/kaiva-blogs-vista/assets/fonts/inter-tight-latin-var.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+/* Los controles de formulario no heredan la tipografia: el navegador les
+   pone la del sistema. Sin esta regla, en la portada salian en Arial el
+   boton "Enviar mensaje", los campos del formulario de contacto y los
+   botones del chat de la FAQ —once elementos— mientras el resto del sitio
+   iba en Inter. No se veia porque casi todos los botones del sitio son
+   enlaces <a>, y esos si heredan. Se deja el tamano fuera a proposito:
+   heredarlo tambien descuadraria campos que ya tienen el suyo. */
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+    /* ESTA LINEA NO ES OPCIONAL. Sin ella, acortar la duracion a .01ms no
+       apaga una animacion `infinite`: la acelera. Un ciclo de .01ms repetido
+       para siempre son 100.000 vueltas por segundo, de las que la pantalla
+       pinta unas 60 a puntos al azar del recorrido. El resultado no es una
+       animacion desactivada, es un temblor.
+       Se veia en /kaiva-blogs-vista/branding/: las cuatro fichas del tablero del hero llevan
+       `bbFloat 7s infinite` (un vaiven de 6px) y a quien tiene el sistema con
+       las animaciones apagadas —Windows: Accesibilidad > Efectos visuales—
+       le vibraban en pantalla. Justo lo contrario de lo que pide quien activa
+       esa preferencia.
+       Con la cuenta a 1 la animacion corre una vez, termina, y el elemento se
+       queda en su estilo base. portada.css ya lo tenia; este archivo y
+       monitor.css no. */
+    animation-iteration-count: 1 !important;
+  }
+}
+
+body {
+  font-family: var(--sans);
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  /* El nav es fijo (igual que en el home), así que el contenido necesita
+     dejarle sitio o queda tapado. */
+  padding-top: 80px;
+}
+
+/* Para que los enlaces internos (#preguntas) no dejen el título debajo del
+   nav fijo. */
+html {
+  scroll-padding-top: 96px;
+}
+
+.wrap {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding-inline: var(--pad);
+}
+
+/* ---------- Navegación ----------
+   Copiada tal cual del home (index.html). Las dos deben verse idénticas: si
+   cambia una, cambia la otra. Antes esta era sticky, encajonada al ancho del
+   contenido y con el CTA violeta «Hablemos», mientras el home la tenía fija, a
+   ancho completo y con el CTA oscuro «Diagnóstico gratis» — se notaba el salto
+   al pasar del home a una página de servicio. */
+.nav {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 200;
+  transition: background .3s var(--ease), border-color .3s var(--ease), backdrop-filter .3s var(--ease);
+  border-bottom: 1px solid transparent;
+}
+
+.nav.scrolled {
+  background: rgba(255, 255, 255, .92);
+  backdrop-filter: blur(20px) saturate(1.5);
+  -webkit-backdrop-filter: blur(20px) saturate(1.5);
+  border-bottom-color: var(--line);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, .04);
+}
+
+.nav-in {
+  max-width: none;
+  margin: 0;
+  padding: .85rem clamp(1.25rem, 3vw, 3.25rem);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 2rem;
+  position: relative;
+}
+
+.nav .logo {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+}
+
+.nav img {
+  height: 44px;
+  width: auto;
+  max-height: 48px;
+  object-fit: contain;
+  flex-shrink: 0;
+  display: block;
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 2.2rem;
+}
+
+.nav-links {
+  display: flex;
+  gap: 2.2rem;
+  align-items: center;
+  list-style: none;
+}
+
+.nav-links .lnk {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-soft);
+  text-decoration: none;
+  transition: color .2s var(--ease);
+}
+
+.nav-links .lnk:hover {
+  color: var(--ink);
+}
+
+.nav-links .lnk[aria-current="page"] {
+  color: var(--violet);
+}
+
+.nav-toggle {
+  display: none;
+  width: 40px;
+  height: 40px;
+  border: 1.5px solid var(--line-strong);
+  background: var(--surface);
+  border-radius: 12px;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink);
+  transition: background .2s var(--ease);
+}
+
+.nav-toggle:hover {
+  background: #f8fafc;
+}
+
+.nav-toggle svg {
+  width: 20px;
+  height: 20px;
+}
+
+@media (max-width:880px) {
+  .nav-toggle {
+    display: inline-flex;
+  }
+
+  .nav-right {
+    gap: .8rem;
+  }
+
+  .nav-links {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: clamp(1.25rem, 3vw, 3.25rem);
+    flex-direction: column;
+    align-items: stretch;
+    gap: .4rem;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: .8rem;
+    min-width: 210px;
+    box-shadow: 0 24px 50px -20px rgba(24, 20, 50, .25);
+    opacity: 0;
+    transform: translateY(-8px);
+    pointer-events: none;
+    transition: opacity .25s var(--ease), transform .25s var(--ease);
+  }
+
+  .nav-links.open {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+  }
+
+  .nav-links .lnk {
+    padding: .6rem .7rem;
+    border-radius: 10px;
+  }
+
+  .nav-links .lnk:hover {
+    background: var(--bg);
+  }
+
+  .nav-links .btn {
+    justify-content: center;
+    margin-top: .3rem;
+  }
+}
+
+/* ---------- Botones ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  /* Un <button> NO hereda la tipografia: sin esto toma la del sistema.
+     Se veia en "Enviar mensaje", el boton del formulario de contacto de la
+     portada, que salia en Arial mientras el resto del sitio va en Inter. No
+     se notaba porque todos los demas .btn son enlaces <a>, y esos si
+     heredan. */
+  font-family: inherit;
+  font-size: 14.5px;
+  font-weight: 600;
+  letter-spacing: -.01em;
+  padding: .85rem 1.7rem;
+  border-radius: var(--r-btn);
+  border: 1.5px solid transparent;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform .2s var(--ease), background .2s var(--ease), border-color .2s var(--ease);
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+/* Negro, no violeta — mismo criterio que en la portada: el negro carga el
+   contraste y el violeta se reserva para los detalles (el punto de los
+   titulares, la palabra acentuada, la selección de texto). El nombre de la
+   clase se queda: la usan las 14 páginas. */
+/* UN SOLO NEGRO. Esta clase usaba var(--ink) (#0f172a) y .btn-dark usaba
+   var(--dark) (#0b0b0e). Dos negros distintos, y en las paginas de servicio
+   el MISMO texto —"Hablemos de tu marca"— salia dos veces, una en cada tono:
+   arriba en el hero y abajo en el cierre. --ink es un azul pizarra y al lado
+   del negro de marca se le nota el tinte. Tambien iban a pesos distintos
+   (600 contra 700) y quedaban con un pixel de diferencia de alto.
+
+   Se igualan los tres valores a los de .btn-dark. La clase se conserva
+   —la usan catorce paginas— pero ya no significa "violeta" ni "otro negro":
+   es el mismo boton principal. */
+.btn-violet {
+  background: var(--dark);
+  color: #fff;
+  font-weight: 700;
+  box-shadow: 0 10px 24px -8px rgba(0, 0, 0, .38);
+}
+
+.btn-violet:hover {
+  background: #000;
+  box-shadow: 0 14px 28px -8px rgba(0, 0, 0, .48);
+}
+
+.btn-ghost {
+  border-color: var(--line-strong);
+  color: var(--ink);
+  background: var(--surface);
+}
+
+.btn-ghost:hover {
+  border-color: var(--violet);
+  color: var(--violet);
+}
+
+/* OJO CON EL NOMBRE. Esto se llamo .cierre y choco de frente con el bloque
+   de cierre del blog, que ya existia mas abajo en este mismo archivo con foto
+   oscura de fondo y texto blanco (lo usan diez articulos). Las tres secciones
+   nuevas heredaron ese fondo sin que se notara al medir: el oscuro viene de
+   una imagen, no de background-color, asi que una comprobacion del color de
+   fondo lo daba por transparente. Se detecto auditando el contraste de cada
+   nodo de texto, que si vio el blanco sobre blanco.
+
+   ---- Cierre de las paginas de servicio --------------------------------
+   Ahora es la ULTIMA seccion de las tres paginas. Detras iba "Otros
+   servicios", un cruce a las otras dos: lo ultimo que veia alguien despues
+   de leerlo todo era una lista de mas cosas que vendemos. Se quito. Quien
+   llega hasta aqui ya decidio que le interesa esto, y lo unico que necesita
+   delante es el sitio donde decir "hablemos".
+
+   Seccion clara, no oscura: la que la precede en las tres paginas ya es
+   oscura, y dos bloques pesados seguidos no dejan aire. El peso lo lleva el
+   boton negro, que aqui es lo unico que tiene que destacar. */
+.cierre-serv {
+  text-align: center;
+}
+
+/* La palabra resaltada del titular. Su unica regla vivia dentro de
+   .section--violet, y se fue con las secciones moradas: desde entonces
+   .serv-hi era una clase sin efecto y el titular salia todo negro. Fuera del
+   morado el violeta de marca contrasta de sobra, asi que no necesita el
+   descendiente. */
+.serv-hi {
+  color: var(--violet);
+}
+
+.cierre-serv-wrap {
+  max-width: 660px;
+}
+
+.cierre-serv h2 {
+  margin-bottom: .9rem;
+}
+
+.cierre-serv .desc {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.cierre-serv-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .7rem;
+  margin-top: 2rem;
+}
+
+/* WhatsApp con su verde y no con el negro de la marca: es el unico sitio de
+   la pagina donde el color dice de que canal se trata antes de leer la
+   palabra. Se queda de contorno para no competir con el boton principal. */
+.btn-wa {
+  border-color: rgba(37, 211, 102, .45);
+  color: #0f7a3d;
+  background: var(--surface);
+}
+
+.btn-wa:hover {
+  border-color: #25d366;
+  background: rgba(37, 211, 102, .07);
+  color: #0b5f2f;
+}
+
+.cierre-serv-nota {
+  margin-top: 1.5rem;
+  font-size: 13.5px;
+  color: var(--ink-soft);
+}
+
+/* En el telefono los dos botones se apilaban con anchos distintos —211 y 255
+   px— y el de WhatsApp partia su texto en dos lineas. Uno debajo de otro y
+   descuadrados se ve como un error de maquetacion, no como una eleccion. A
+   todo el ancho quedan alineados y cada etiqueta cabe en su renglon. */
+@media (max-width: 560px) {
+  .cierre-serv-acciones {
+    flex-direction: column;
+  }
+
+  .cierre-serv-acciones .btn {
+    width: 100%;
+    justify-content: center;
+    /* El relleno lateral de 1.7rem existe para dar cuerpo a un boton que se
+       ajusta a su texto. Aqui el ancho ya lo fija el bloque, asi que solo
+       robaba 54px al renglon y hacia que "Escríbenos por WhatsApp" cayera en
+       dos lineas. */
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+}
+
+/* El CTA del nav, oscuro — igual que en el home. Se queda negro siempre: en
+   hover solo levanta, nunca cambia de color ni se vuelve violeta. */
+/* Negro de verdad, no --ink. --ink es #0f172a, un azul pizarra: al lado del
+   negro de las secciones oscuras (--dark, #0b0b0e) se le notaba el tinte
+   azul y parecía un negro "sucio" en vez del de la marca. */
+.btn-dark {
+  background: var(--dark);
+  color: #fff;
+  font-weight: 700;
+}
+
+.btn-dark:hover {
+  background: #000;
+  box-shadow: 0 10px 22px -12px rgba(0, 0, 0, .55);
+}
+
+/* Estas medidas son las del botón del nav en el home. No cambiarlas sin
+   cambiarlas allá: 4px de diferencia bastan para que la barra salte de alto al
+   pasar de una página a otra. */
+.nav .btn {
+  padding: .8rem 1.6rem;
+  font-size: 14.5px;
+}
+
+/* ---------- Migas ---------- */
+.migas {
+  padding-top: 1.6rem;
+  font-size: 13px;
+  color: var(--ink-faint);
+}
+
+.migas a {
+  color: var(--ink-faint);
+  text-decoration: none;
+}
+
+.migas a:hover {
+  color: var(--violet);
+}
+
+.migas span {
+  margin-inline: .45rem;
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  padding-block: clamp(2.5rem, 5vw, 4rem) clamp(3.5rem, 7vw, 6rem);
+  position: relative;
+  isolation: isolate;
+}
+
+/* Aquí vivía un halo violeta detrás del titular. Fuera: los fondos van planos.
+   Si hace falta dar aire a una sección, se hace con espacio o con un cambio de
+   color liso (.section.alt), nunca con un degradado. */
+
+.hero .wrap {
+  position: relative;
+}
+
+/* Línea de garantías bajo los botones, igual que en el home. */
+.hero-note {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  margin-top: 1.6rem;
+  font-size: 13.5px;
+  font-weight: 600;
+  /* --ink-faint (#94a3b8) da 2,56:1 sobre blanco. Vale para una raya o un
+     icono apagado, no para una linea que dice cuanto tarda el proyecto y de
+     quien queda el sitio. --ink-soft da 7,5:1. */
+  color: var(--ink-soft);
+}
+
+.hero-note svg {
+  color: var(--violet);
+  flex-shrink: 0;
+}
+
+.hero h1 {
+  font-family: var(--display);
+  font-size: clamp(2.1rem, 5.4vw, 3.5rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -.03em;
+  text-wrap: balance;
+  max-width: 20ch;
+  margin-bottom: 1.4rem;
+}
+
+.hero h1 .dot {
+  color: var(--violet);
+}
+
+.hero .lead {
+  font-size: clamp(1.05rem, 1.5vw, 1.2rem);
+  line-height: 1.65;
+  color: var(--ink-soft);
+  max-width: 62ch;
+  margin-bottom: 2.2rem;
+  text-wrap: pretty;
+}
+
+.hero-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem;
+}
+
+/* ---------- Aparición al hacer scroll ----------
+   El estado oculto va colgado de .js-reveal, que solo pone el script. Si el JS
+   falla o está desactivado, el contenido se ve normal en vez de quedar
+   invisible para siempre — que es lo que pasaría con un `opacity:0` suelto. */
+.js-reveal .reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity .65s var(--ease), transform .65s var(--ease);
+  transition-delay: var(--d, 0s);
+}
+
+.js-reveal .reveal.dentro {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .js-reveal .reveal,
+  .js-reveal .reveal.dentro {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- Secciones ---------- */
+.section {
+  padding-block: clamp(3.5rem, 7vw, 6rem);
+}
+
+/* Sin filete arriba ni abajo. Lo llevaba —1px de var(--line)— y sobraba: el
+   cambio de tono ya dice donde empieza la seccion, y el trazo encima solo
+   servia para partir la pagina en cajas. Se veia peor donde dos .alt van
+   seguidas: mismo gris a los dos lados y una raya en medio sin nada que
+   separar. La separacion la hace el tono y el aire. */
+.section.alt {
+  background: #fafafa;
+}
+
+/* Botones dentro de los bloques de color -------------------------------- */
+
+/* ---- RITMO DE SECCIONES: todo parte del blanco --------------------------
+   Aqui vivian .section--dark y .section--violet, que pintaban la seccion
+   entera de negro o de morado redefiniendo los tokens de color en su ambito.
+   Se retiran: ya no hay secciones negras ni moradas. El sitio parte del
+   blanco y el negro y el morado entran como adiciones, no como fondos.
+
+   El problema que eso deja es el ritmo. Ocho bloques blancos seguidos se leen
+   como un unico muro sin respiracion, y era justamente lo que los bloques de
+   color venian a romper. Se resuelve con tres niveles que no salen del
+   blanco:
+
+     .section              blanco puro
+     .section.alt          #fafafa, un gris de 250 que a efectos de area
+                           sigue contando como blanco
+
+   El peso de "esta seccion importa" lo lleva la tipografia, no un cambio de
+   fondo. Es mas trabajo de composicion y menos de relleno, que es a donde
+   apunta la correccion.
+
+   .section--marcada quedo sin nada propio. Nacio como "blanco con una regla
+   de acento arriba"; primero se cayo la regla violeta (ver abajo) y luego el
+   filete gris que la sustituyo, asi que hoy es identica a .section. Se deja
+   declarada y vacia a proposito: la usan cuatro secciones de tres paginas y
+   borrarla obliga a tocar el HTML de todas para no ganar nada. Si vuelve a
+   hacer falta marcar una seccion, este es el sitio. */
+
+.section--marcada {
+  background: #fff;
+  position: relative;
+}
+
+/* Aqui vivia una regla violeta de 3px cruzando la parte de arriba de la
+   seccion. La puse para dar ritmo tras quitar los bloques de color, y no
+   funcionaba: cortaba la pagina en trozos en vez de acompanarla, que es
+   justo lo que se le pedia a los fondos de color y por lo que se quitaron.
+
+   El ritmo lo llevan los dos tonos —blanco y #fafafa— y el aire entre
+   secciones. Sin trazos. */
+
+/* Cuando .alt y .marcada coinciden manda el gris: la regla de arriba sigue
+   distinguiendola de una .alt cualquiera. */
+.section.alt.section--marcada {
+  background: #fafafa;
+}
+
+.section h2 {
+  font-family: var(--display);
+  font-size: clamp(1.6rem, 3.4vw, 2.4rem);
+  font-weight: 800;
+  line-height: 1.18;
+  letter-spacing: -.025em;
+  text-wrap: balance;
+  margin-bottom: 1rem;
+}
+
+.section h2 .dot {
+  color: var(--violet);
+}
+
+/* Encabezado centrado, como en el home. El wrap de estas páginas es tan
+   ancho (1380px) que un h2 sin esto arrancaba pegado al borde izquierdo con
+   medio wrap de aire vacío a la derecha — no "centrado", sino descuadrado.
+   Se envuelve el h2 + .desc en esto cuando el contenido de abajo también va
+   centrado (FAQ, línea de tiempo, texto corrido); si el contenido de abajo
+   es una rejilla que ya llena el ancho, el encabezado se queda como estaba. */
+.sec-head {
+  max-width: 640px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.sec-head .desc {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* La bajada que va DESPUES del titular, como hermana suya y no dentro.
+   Sin esto se estira desde el borde izquierdo mientras el titulo esta
+   centrado, y el bloque se lee partido. Pasaba en seis secciones de tres
+   paginas. */
+h2.sec-head + .desc {
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+}
+
+.section .desc {
+  font-size: 1.02rem;
+  line-height: 1.7;
+  color: var(--ink-soft);
+  max-width: 68ch;
+  margin-bottom: 2.6rem;
+  text-wrap: pretty;
+}
+
+/* El bloque se centra en el wrap ancho; el texto adentro se queda alineado a
+   la izquierda porque un párrafo largo centrado se lee peor, no mejor. */
+.prosa {
+  max-width: 68ch;
+  margin: 0 auto;
+}
+
+.prosa p {
+  color: var(--ink-soft);
+  font-size: 16px;
+  line-height: 1.75;
+}
+
+.prosa p+p {
+  margin-top: 1.1rem;
+}
+
+.prosa strong {
+  color: var(--ink);
+  font-weight: 650;
+}
+
+.prosa a {
+  color: var(--violet);
+  font-weight: 650;
+}
+
+/* ---------- Rejilla de tarjetas ---------- */
+.rejilla {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 1.2rem;
+}
+
+.tarjeta {
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-md);
+  padding: 1.7rem;
+  background: var(--surface);
+  transition: border-color .25s var(--ease), transform .25s var(--ease), box-shadow .25s var(--ease);
+}
+
+.tarjeta:hover {
+  border-color: var(--violet);
+  transform: translateY(-3px);
+  box-shadow: 0 18px 40px -22px rgba(130, 66, 245, .45);
+}
+
+.tarjeta .ico {
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  background: var(--violet-soft);
+  color: var(--violet);
+  display: grid;
+  place-items: center;
+  margin-bottom: 1.1rem;
+  transition: background .25s var(--ease), color .25s var(--ease);
+}
+
+/* El icono se invierte al pasar por encima: da respuesta a la tarjeta sin
+   añadir elementos nuevos. */
+.tarjeta:hover .ico {
+  background: var(--violet);
+  color: #fff;
+}
+
+/* El icono se dibuja solo al aparecer, con el mismo truco que usa la
+   gráfica de crecimiento del home (jr3-chart): el trazo arranca oculto y se
+   revela con stroke-dashoffset. Requiere pathLength="1" en la figura —
+   así se usan siempre las mismas cifras (0 a 1) sin calcular el largo real
+   de cada trazo, que cambia de un icono a otro — y el selector exige ese
+   atributo a propósito: los iconos de branding y software lo tienen, los de
+   diagnóstico no, y sin esta guardia el mismo dashoffset:1 les habría dejado
+   el trazo real (mucho más largo que 1 unidad) casi invisible. */
+.tarjeta .ico svg :is(path, circle, rect, line, polyline)[pathLength] {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset .8s var(--ease);
+  transition-delay: .1s;
+}
+
+.tarjeta.dentro .ico svg :is(path, circle, rect, line, polyline)[pathLength] {
+  stroke-dashoffset: 0;
+}
+
+.tarjeta h3 {
+  font-family: var(--display);
+  font-size: 1.08rem;
+  font-weight: 700;
+  line-height: 1.35;
+  margin-bottom: .55rem;
+  text-wrap: balance;
+}
+
+.tarjeta p {
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: var(--ink-soft);
+}
+
+/* ---------- Pasos del proceso ---------- */
+.pasos {
+  display: grid;
+  gap: 0;
+  counter-reset: paso;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.paso {
+  display: grid;
+  grid-template-columns: 3rem 1fr;
+  gap: 1.4rem;
+  padding-block: 1.7rem;
+  border-top: 1px solid var(--line-strong);
+}
+
+.paso:last-child {
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.paso::before {
+  counter-increment: paso;
+  content: counter(paso, decimal-leading-zero);
+  font-family: var(--display);
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--violet);
+  line-height: 1.15;
+  opacity: .85;
+  letter-spacing: -.04em;
+}
+
+.paso h3 {
+  font-family: var(--display);
+  font-size: 1.08rem;
+  font-weight: 700;
+  margin-bottom: .4rem;
+}
+
+.paso p {
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--ink-soft);
+  max-width: 62ch;
+}
+
+/* ---------- Lista con chulos ---------- */
+.chulos {
+  list-style: none;
+  display: grid;
+  gap: .85rem;
+}
+
+.chulos li {
+  display: flex;
+  align-items: flex-start;
+  gap: .7rem;
+  font-size: 15.5px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+
+.chulos svg {
+  flex-shrink: 0;
+  margin-top: .32em;
+  color: var(--violet);
+}
+
+/* ---------- FAQ ---------- */
+.faq-list {
+  border-top: 1px solid var(--line-strong);
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.faq-item {
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.faq-item summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 1.4rem 0;
+  cursor: pointer;
+  list-style: none;
+  transition: color .2s var(--ease);
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item summary:hover {
+  color: var(--violet);
+}
+
+.faq-item summary h3 {
+  font-family: var(--display);
+  font-size: 1.02rem;
+  font-weight: 700;
+  line-height: 1.45;
+  margin: 0;
+  text-wrap: balance;
+}
+
+.faq-icon {
+  flex-shrink: 0;
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  border: 1.5px solid var(--line-strong);
+  display: grid;
+  place-items: center;
+  transition: transform .3s var(--ease), background .2s var(--ease), border-color .2s var(--ease);
+}
+
+.faq-item[open] .faq-icon {
+  transform: rotate(45deg);
+  border-color: var(--violet);
+  background: var(--violet-soft);
+  color: var(--violet);
+}
+
+.faq-answer {
+  padding: 0 0 1.5rem;
+  max-width: 72ch;
+  font-size: 15.5px;
+  line-height: 1.75;
+  color: var(--ink-soft);
+}
+
+.faq-answer p+p {
+  margin-top: .8rem;
+}
+
+.faq-answer strong {
+  color: var(--ink);
+  font-weight: 650;
+}
+
+.faq-answer a {
+  color: var(--violet);
+  font-weight: 650;
+}
+
+/* ---------- Cierre ---------- */
+/* La foto de la sala de juntas va detrás, con un velo oscuro encima para que
+   el texto blanco se siga leyendo sobre la parte clara de la mesa. El velo
+   es más denso que transparente a propósito: la foto tiene que notarse,
+   no ser el protagonista. .cierre-light la pisa con su propio fondo claro,
+   así que esto solo se ve en las páginas con el cierre negro (diagnóstico,
+   el blog). */
+.cierre {
+  background:
+    linear-gradient(rgba(11, 11, 14, .84), rgba(11, 11, 14, .88)),
+    url('/kaiva-blogs-vista/assets/cierre-fondo.webp?v=2') center / cover no-repeat;
+  color: #fff;
+  border-radius: var(--r-lg);
+  padding: clamp(2.5rem, 6vw, 4.5rem);
+  text-align: center;
+}
+
+.cierre h2 {
+  font-family: var(--display);
+  font-size: clamp(1.6rem, 3.4vw, 2.4rem);
+  font-weight: 800;
+  line-height: 1.18;
+  letter-spacing: -.025em;
+  text-wrap: balance;
+  margin-bottom: 1rem;
+}
+
+.cierre h2 .dot {
+  color: var(--violet);
+}
+
+.cierre p {
+  color: rgba(255, 255, 255, .68);
+  font-size: 1.02rem;
+  line-height: 1.7;
+  max-width: 56ch;
+  margin: 0 auto 2rem;
+  text-wrap: pretty;
+}
+
+.cierre .btn-ghost {
+  border-color: rgba(255, 255, 255, .22);
+  color: #fff;
+  background: transparent;
+}
+
+.cierre .btn-ghost:hover {
+  border-color: #fff;
+  color: #fff;
+}
+
+/* Variante clara del cierre, con los tres pasos ("ruta") de qué pasa
+   exactamente después de escribir. Nació en diseño web porque un cierre
+   negro más era una seguidilla de bloques oscuros; ahora la comparten las
+   tres páginas de servicio para que cierren igual, aunque cada una cuente
+   su propia ruta. Diagnóstico se queda con el cierre negro de siempre. */
+.cierre-light {
+  background: #fbfaff;
+  color: var(--ink);
+  border: 1px solid rgba(130, 66, 245, .12);
+}
+
+.cierre-light p {
+  color: var(--ink-soft);
+}
+
+.cierre-light .btn-ghost {
+  border-color: var(--line-strong);
+  color: var(--ink);
+  background: #fff;
+}
+
+.cierre-light .btn-ghost:hover {
+  border-color: var(--ink);
+  background: #fff;
+}
+
+.ruta {
+  list-style: none;
+  margin: clamp(2rem, 4vw, 3rem) 0;
+  padding: 0;
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(3, 1fr);
+  text-align: left;
+  counter-reset: paso;
+}
+
+.ruta li {
+  counter-increment: paso;
+  background: #fff;
+  border: 1px solid var(--line-strong);
+  border-radius: 16px;
+  padding: 1.5rem 1.4rem 1.3rem;
+  position: relative;
+}
+
+/* El número vive en el pseudo-elemento y no en el marcado: es orden visual,
+   no contenido que alguien necesite oír leído en voz alta. */
+.ruta li::before {
+  content: counter(paso);
+  display: block;
+  font-family: var(--display);
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--violet);
+  margin-bottom: .7rem;
+}
+
+.ruta b {
+  display: block;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin-bottom: .45rem;
+}
+
+.ruta span {
+  display: block;
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: var(--ink-soft);
+}
+
+.ruta i {
+  display: inline-block;
+  margin-top: .9rem;
+  font-style: normal;
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: var(--violet);
+  background: var(--violet-soft);
+  padding: .3rem .6rem;
+  border-radius: 6px;
+}
+
+@media (max-width: 860px) {
+  .ruta {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Hero partido (texto + ilustración) ----------
+   El mismo patrón que ya usaba diseño web en su propio <style> (antes era
+   la única página que lo necesitaba): columna de texto y, al lado, una
+   ilustración propia de la página. El grid es lo único que se comparte —
+   qué va dentro de `.hero-visual` lo decide cada página. */
+.hero-split {
+  display: grid;
+  grid-template-columns: 1.02fr 1fr;
+  gap: clamp(2rem, 5vw, 5.5rem);
+  align-items: center;
+}
+
+.hero-split .hero-copy {
+  min-width: 0;
+}
+
+.hero-visual {
+  min-width: 0;
+  position: relative;
+}
+
+@media (max-width: 980px) {
+  .hero-split {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.8rem;
+  }
+
+  .hero-visual {
+    /* width:100% explícito, no auto: con margin:auto centrando, un ancho
+       automático obliga al navegador a encogerse al contenido, y si la
+       ilustración de turno no tiene contenido "normal" del que medir (todo
+       hijo con position:absolute, como el diagrama de software), colapsa a
+       0. El 100% evita esa ambigüedad. */
+    width: 100%;
+    max-width: 480px;
+    margin: 0 auto;
+  }
+}
+
+/* ---------- Otros servicios ---------- */
+.otros {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+  gap: .9rem;
+}
+
+.otros a {
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-md);
+  padding: 1.2rem 1.35rem;
+  text-decoration: none;
+  transition: border-color .2s var(--ease), transform .2s var(--ease);
+}
+
+.otros a:hover {
+  border-color: var(--violet);
+  transform: translateY(-3px);
+}
+
+.otros strong {
+  display: block;
+  font-family: var(--display);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: .3rem;
+}
+
+.otros span {
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
+/* ---------- Pie ---------- */
+.pie {
+  border-top: 1px solid var(--line);
+  padding-block: 2.6rem;
+  margin-top: clamp(3.5rem, 7vw, 6rem);
+}
+
+.pie .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.2rem;
+}
+
+.pie p,
+.pie a {
+  font-size: 13.5px;
+  /* Estaba en --ink-faint (#94a3b8): 2,56:1 sobre el pie claro, por debajo
+     del 4,5:1 que pide AA. No se veia porque en las paginas con pie oscuro
+     (.dark-footer) el mismo token se re-tematiza y ahi si contrasta; el fallo
+     solo aparecia donde el pie es claro. Son ocho enlaces —privacidad,
+     terminos, cookies, preferencias— que ademas son los que alguien busca
+     cuando de verdad los necesita. --ink-soft da 7,5:1. */
+  color: var(--ink-soft);
+}
+
+.pie nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 1.4rem;
+}
+
+.pie a {
+  text-decoration: none;
+}
+
+.pie a:hover {
+  color: var(--violet);
+}
+
+/* Los ocho enlaces del pie medían 22px de alto. Con el dedo eso es una
+   loteria, y son justo los que alguien busca cuando de verdad los necesita
+   (privacidad, terminos, cookies, preferencias). Va en (pointer:coarse) y no
+   en un ancho: con raton no hace falta el area extra y en escritorio
+   descuadraria la fila. El gap vertical baja lo mismo que sube el alto, asi
+   que el pie ocupa lo que ocupaba. Mismo criterio que en portada.css. */
+@media (pointer: coarse) {
+  .pie nav {
+    gap: 0 1.4rem;
+  }
+
+  .pie nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+  }
+}
+
+/* ================= BLOG ================= */
+/* De la lista antigua del blog solo queda .post-item: las paginas de
+   articulo lo nombran en un querySelectorAll de revelado. Sus companeras
+   (.post-lista, .post-meta, .post-tag, .post-flecha) no aparecian en
+   ningun marcado. */
+
+.post-item {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 2rem;
+  padding: clamp(1.5rem, 3vw, 2.2rem) 0;
+  border-bottom: 1px solid var(--line-strong);
+  text-decoration: none;
+  transition: padding-left .3s var(--ease);
+}
+
+.post-item:hover {
+  padding-left: 1rem;
+}
+
+.post-item h2 {
+  font-family: var(--display);
+  font-size: clamp(1.15rem, 2.2vw, 1.5rem);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -.02em;
+  color: var(--ink);
+  margin-bottom: .5rem;
+  text-wrap: balance;
+  transition: color .2s var(--ease);
+}
+
+.post-item:hover h2 {
+  color: var(--violet);
+}
+
+.post-item p {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+  max-width: 62ch;
+}
+
+/* ---- artículo ---- */
+.articulo {
+  max-width: 720px;
+}
+
+.articulo .lead {
+  font-size: 1.15rem;
+  line-height: 1.65;
+  color: var(--ink-soft);
+  margin-bottom: 2.5rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--line);
+  text-wrap: pretty;
+}
+
+.articulo h2 {
+  font-family: var(--display);
+  font-size: clamp(1.35rem, 2.6vw, 1.75rem);
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -.025em;
+  margin: 2.8rem 0 1rem;
+  text-wrap: balance;
+}
+
+.articulo h3 {
+  font-family: var(--display);
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin: 2rem 0 .7rem;
+}
+
+.articulo p {
+  font-size: 16.5px;
+  line-height: 1.78;
+  color: var(--ink-soft);
+}
+
+.articulo p+p {
+  margin-top: 1.1rem;
+}
+
+.articulo ul,
+.articulo ol {
+  margin: 1.1rem 0 0 1.3rem;
+}
+
+.articulo li {
+  font-size: 16.5px;
+  line-height: 1.7;
+  color: var(--ink-soft);
+}
+
+.articulo li+li {
+  margin-top: .55rem;
+}
+
+.articulo strong {
+  color: var(--ink);
+  font-weight: 650;
+}
+
+.articulo a {
+  color: var(--violet);
+  font-weight: 650;
+}
+
+.articulo table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+
+.articulo th,
+.articulo td {
+  text-align: left;
+  padding: .8rem .9rem;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+
+.articulo th {
+  font-weight: 700;
+  color: var(--ink);
+  font-size: 13.5px;
+  border-bottom-color: var(--line-strong);
+}
+
+.articulo td {
+  color: var(--ink-soft);
+}
+
+/* Valores literales dentro del texto (p=none, v=DMARC1...). Sin esto se leen
+   como prosa normal y se pierde justo el detalle que hay que copiar bien. */
+.articulo code {
+  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  font-size: .88em;
+  background: rgba(130, 66, 245, .1);
+  color: var(--violet-ink);
+  padding: .14em .42em;
+  border-radius: 5px;
+  white-space: nowrap;
+}
+
+.nota {
+  background: var(--violet-soft);
+  border-left: 3px solid var(--violet);
+  border-radius: 0 12px 12px 0;
+  padding: 1.2rem 1.4rem;
+  margin: 2rem 0;
+}
+
+.nota p {
+  font-size: 15.5px;
+  margin: 0;
+}
+
+/* ============================================================
+   CTA DE LECTURA — la salida que estaba solo al final
+   ============================================================
+
+   Los trece artículos tenían una única llamada a la acción: el bloque
+   .cierre, después del último párrafo. Un artículo de estos son ocho o
+   diez minutos de lectura, y quien llega desde Google casi nunca los
+   lee enteros —para eso mismo se construyó el índice lateral, que
+   existe porque la gente salta al trozo que le interesa y se va—. Con
+   la salida solo en el pie, a la mayoría no se le ofrecía nada.
+
+   Se coloca en el primer tercio, siempre justo ANTES de un <h2>: en el
+   corte entre dos secciones no interrumpe un argumento a la mitad, que
+   es lo que hace insoportables a estos bloques en otros sitios.
+
+   Por qué no se parece a .nota
+   ----------------------------
+   .nota es del artículo: es el autor subrayando algo. Esto es Kaiva
+   ofreciendo una herramienta, y mezclar las dos voces en el mismo
+   formato haría que se ignoren las dos. Por eso tarjeta con borde y
+   sombra en vez de banda con filete lateral, y por eso la micro-etiqueta
+   arriba: quien no quiera oferta la reconoce y la salta sin leerla.
+
+   Nada de position:sticky, nada de aparecer al hacer scroll y nada de
+   intención de salida: es contenido del documento, entra en el flujo y
+   se comporta igual con el teclado que con el ratón.
+   ============================================================ */
+
+.cta-lectura {
+  display: grid;
+  gap: var(--s-4);
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-sm);
+  padding: var(--s-5) var(--s-5) var(--s-5);
+  margin: var(--s-7) 0;
+}
+
+.cta-lectura .lbl {
+  color: var(--violet-ink);
+}
+
+.cta-lectura p {
+  font-size: 15.5px;
+  color: var(--ink-soft);
+  margin: 0;
+}
+
+.cta-lectura strong {
+  color: var(--ink);
+}
+
+/* `.articulo a` pinta de violeta TODO enlace del cuerpo, y con un peso
+   (0,1,1) que gana a `.btn-violet` (0,1,0): el botón salía con letra violeta
+   sobre el negro de marca — 1,7:1, ilegible. Se devuelve el blanco con la
+   misma especificidad que lo rompió. */
+.cta-lectura .btn-violet {
+  color: #fff;
+}
+
+/* En móvil el botón va de lado a lado: es el ancho de toque más grande
+   posible y evita el botón huérfano pegado al margen izquierdo. A partir de
+   620 px se recoge a su tamaño natural, ya al lado del texto. */
+.cta-lectura .btn {
+  justify-content: center;
+}
+
+/* A partir de 620 px el botón cabe al lado del texto y el bloque ocupa
+   la mitad de alto. Por debajo va apilado: un botón de 1.7rem de
+   padding junto a tres líneas de texto deja el texto en dos palabras
+   por renglón. */
+@media (min-width: 620px) {
+  .cta-lectura {
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    column-gap: var(--s-6);
+  }
+
+  .cta-lectura .lbl,
+  .cta-lectura p {
+    grid-column: 1;
+  }
+
+  .cta-lectura .btn {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    align-self: center;
+    justify-self: start;
+  }
+}
+
+.fecha {
+  font-size: 13px;
+  color: var(--ink-faint);
+  margin-bottom: 1.5rem;
+}
+
+/* ============================================================
+   CABECERA DE ARTÍCULO — titular a la izquierda, portada a la derecha
+   ============================================================
+
+   Antes el artículo abría en una sola columna (fecha, titular, bajada) y
+   la portada solo existía en el listado: quien entraba desde Google no
+   la veía nunca. Ahora abre a dos columnas sobre una banda de violeta
+   diluido, el mismo --violet-soft que ya usan .nota y las etiquetas.
+   Nada de crema ni de colores nuevos: la paleta no se toca.
+
+   El texto manda sobre la imagen, y por eso:
+   · la columna del texto es más ancha (1.15fr contra .85fr);
+   · la portada se recorta a 16/10, más panorámica que el alto natural
+     de algunos archivos, para que no crezca por encima del titular.
+   El recorte es con object-fit:cover — la imagen nunca se deforma, y
+   por eso da igual que los archivos vengan en 2:1, 3:2 o cuadrados.
+
+   Contraste sobre la banda (medido aplanando la transparencia, que da
+   #f8f4fe): --ink-faint se queda en 4,39:1 y no llega al 4,5:1 de AA.
+   Por eso la fecha y las migas, que en blanco van con --ink-faint, aquí
+   suben a --ink-soft (6,99:1). Los enlaces de la bajada usan
+   --violet-ink (6,25:1) en vez de --violet (4,78:1, justito). */
+
+.post-cabecera {
+  background: var(--violet-soft);
+  border-bottom: 1px solid var(--line);
+  padding-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
+/* Las migas entran dentro de la banda: si se quedaban fuera, aparecía una
+   franja blanca de un renglón entre el nav y el fondo violeta. */
+.post-cabecera .migas {
+  color: var(--ink-soft);
+  margin-bottom: clamp(1.8rem, 4vw, 3rem);
+}
+
+.post-cabecera .migas a {
+  color: var(--ink-soft);
+}
+
+.post-cabecera-in {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(1.8rem, 4vw, 3.5rem);
+  align-items: center;
+}
+
+/* Por debajo de 900px se apila, y el texto va primero: la persona llegó
+   por el titular, no por la foto. */
+@media (min-width: 900px) {
+  .post-cabecera-in {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+  }
+}
+
+/* Tope de medida: en un monitor ancho la bajada no debe estirarse hasta
+   renglones de treinta palabras. */
+.post-cabecera-texto {
+  max-width: 46rem;
+}
+
+.post-cabecera .fecha {
+  color: var(--ink-soft);
+  margin-bottom: 1rem;
+}
+
+/* Estos valores vivían en el atributo style de cada uno de los diez
+   titulares. Copiados tal cual: el titular se ve igual que antes. */
+.post-titulo {
+  font-family: var(--display);
+  font-size: clamp(1.9rem, 4.6vw, 3rem);
+  font-weight: 800;
+  line-height: 1.13;
+  letter-spacing: -.03em;
+  text-wrap: balance;
+  margin-bottom: 1.3rem;
+}
+
+/* La bajada ya no está dentro de .articulo, así que hereda sus medidas
+   pero no la línea de separación: aquí quien separa es la banda. */
+.post-cabecera .lead {
+  font-size: 1.15rem;
+  line-height: 1.65;
+  color: var(--ink-soft);
+  text-wrap: pretty;
+  margin: 0;
+}
+
+.post-cabecera .lead a {
+  color: var(--violet-ink);
+  font-weight: 650;
+}
+
+.post-cabecera-foto {
+  margin: 0;
+}
+
+.post-cabecera-foto img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-md);
+}
+
+/* Apilada, la portada se achata. Medido en pantalla: a 834px de ancho, con
+   el 16/10 de escritorio, la foto salía de 767x479 y se comía media
+   pantalla —justo lo que había que evitar: la imagen mandando sobre el
+   titular—. El tope de alto la deja en banda panorámica sin deformarla
+   (sigue recortando con cover), y en móvil no llega a activarse porque el
+   16/9 de 375px ya da 188px. */
+@media (max-width: 899.98px) {
+  .post-cabecera-foto img {
+    aspect-ratio: 16 / 9;
+    max-height: 320px;
+    border-radius: var(--r-md);
+  }
+}
+
+.post-cuerpo {
+  padding-top: clamp(2.5rem, 5vw, 3.5rem);
+}
+
+/* El índice lateral entraba 9rem más abajo «para no competir con el
+   titular». Con la cabecera nueva el titular ya no está en esa columna,
+   así que ese hueco no tiene nada que compensar. Se acota con :has() a
+   las páginas que llevan la cabecera nueva para no descolocar a las que
+   sigan abriendo en una sola columna. */
+@media (min-width: 1100px) {
+  body:has(.post-cabecera) .indice {
+    margin-top: 0;
+  }
+}
+
+/* ============================================================
+   BLOG — índice
+   Estructura de blog de verdad: portada centrada, buscador, filtros por
+   categoría, un destacado grande y una rejilla de tarjetas con portada.
+   Las portadas son paneles planos dibujados con CSS, no fotos: el sitio
+   entero funciona sin imágenes y no vamos a meter banco de imágenes.
+   ============================================================ */
+
+.blog-hero {
+  position: relative;
+  text-align: center;
+  padding-block: clamp(3.5rem, 7vw, 6rem) clamp(2rem, 4vw, 3rem);
+  isolation: isolate;
+}
+
+/* Rejilla finísima detrás del titular, como en la referencia: no se ve, se
+   nota. Se desvanece hacia los bordes para que no corte en seco. */
+.blog-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(rgba(15, 23, 42, .045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(15, 23, 42, .045) 1px, transparent 1px);
+  background-size: 72px 72px;
+  -webkit-mask-image: radial-gradient(ellipse 62% 72% at 50% 38%, #000 30%, transparent 78%);
+  mask-image: radial-gradient(ellipse 62% 72% at 50% 38%, #000 30%, transparent 78%);
+  pointer-events: none;
+}
+
+/* etiqueta pequeña encima del titular */
+.blog-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: .01em;
+  color: var(--ink-soft);
+  background: #fff;
+  border: 1px solid var(--line-strong);
+  border-radius: 99px;
+  padding: .42rem .95rem .42rem .7rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, .04);
+}
+
+.blog-kicker svg {
+  color: var(--violet);
+}
+
+.blog-hero h1 {
+  font-family: var(--display);
+  font-size: clamp(2.1rem, 5vw, 3.4rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+  /* Da para que «Lo que nadie te explica sin cobrarte.» parta en dos líneas
+     limpias en vez de tres. */
+  max-width: 21ch;
+  margin: 0 auto 1.1rem;
+}
+
+.blog-hero h1 .dot {
+  color: var(--violet);
+}
+
+.blog-hero p {
+  font-size: clamp(1rem, 1.4vw, 1.12rem);
+  line-height: 1.65;
+  color: var(--ink-soft);
+  max-width: 56ch;
+  margin: 0 auto;
+  text-wrap: pretty;
+}
+
+/* ---------- buscador ---------- */
+.blog-buscar {
+  position: relative;
+  max-width: 440px;
+  margin: 2.2rem auto 0;
+}
+
+.blog-buscar svg {
+  position: absolute;
+  left: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--ink-faint);
+  pointer-events: none;
+}
+
+.blog-buscar input {
+  width: 100%;
+  font-family: inherit;
+  font-size: 15px;
+  color: var(--ink);
+  background: #fff;
+  border: 1.5px solid var(--line-strong);
+  border-radius: var(--r-btn);
+  padding: .92rem 1.2rem .92rem 3.1rem;
+  transition: border-color .2s var(--ease), box-shadow .2s var(--ease);
+}
+
+.blog-buscar input::placeholder {
+  color: var(--ink-faint);
+}
+
+.blog-buscar input:focus {
+  outline: none;
+  border-color: var(--violet);
+  box-shadow: 0 0 0 4px rgba(130, 66, 245, .1);
+}
+
+/* Los 16px no son esteticos: por debajo de esa medida Safari en iPhone hace
+   zoom al enfocar el campo y no lo deshace al salir. 15px se quedaba a un
+   pixel del umbral. Va por (pointer:coarse) porque lo que dispara el zoom es
+   que el dispositivo sea tactil, no que la pantalla sea estrecha. */
+@media (pointer: coarse) {
+  .blog-buscar input {
+    font-size: 16px;
+  }
+}
+
+/* ---------- filtros ---------- */
+/* Sin rótulo encima: unas pastillas de temas debajo de un buscador ya se
+   entienden solas. Con 30px seguían pegadas —los dos son píldoras y se
+   estorban—, así que el hueco sube a 54. */
+.blog-filtros {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .55rem;
+  margin-top: 3.4rem;
+}
+
+/* Un poco más altas (36 -> 42px): al lado de un buscador de 50 se veían
+   canijas y la pareja quedaba descompensada. */
+.blog-chip {
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 650;
+  color: var(--ink-soft);
+  background: #fff;
+  border: 1.5px solid var(--line-strong);
+  border-radius: var(--r-btn);
+  padding: .72rem 1.25rem;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color .2s var(--ease), border-color .2s var(--ease), background .2s var(--ease);
+}
+
+.blog-chip:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.blog-chip[aria-pressed="true"] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+}
+
+/* ---------- portadas ----------
+   Imágenes de verdad (SVG en /kaiva-blogs-vista/assets/blog/), no fotos de banco: seis
+   composiciones abstractas con la misma paleta y el mismo lenguaje, para que
+   se lean como una serie. Son provisionales — el día que haya fotos propias
+   basta con reemplazar el archivo, el HTML no cambia. */
+/* La proporción la manda el contenedor, no la <img>: sobre una imagen con
+   ancho y alto propios el aspect-ratio no se impone y la portada salía con su
+   tamaño original. */
+.blog-foto {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.blog-card-foto,
+.blog-dest-foto {
+  display: block;
+  overflow: hidden;
+  background: #eef1f5;
+}
+
+.blog-card-foto {
+  aspect-ratio: 16 / 10;
+  border-radius: 14px;
+}
+
+/* CUIDADO CON min-height JUNTO A aspect-ratio. Aqui habia
+   `aspect-ratio: 21/9; min-height: 340px`, y esas dos lineas se pelean: si el
+   ancho disponible no da 340px de alto por si solo, el navegador no recorta —
+   ENSANCHA la caja hasta que la proporcion cuadre. 340 x 21/9 = 793px. En un
+   telefono de 360px la foto del destacado medía 793px de ancho y el
+   contenedor se la comia: se veia el tercio izquierdo de la imagen y nada
+   mas. Medido en 360, 414 y 768: los tres.
+   Lo que faltaba era `width: 100%`. Sin el, el ancho de la caja era
+   indefinido —se lo pedia a su contenido— y ahi es donde la pareja
+   proporcion+alto minimo podia inventarselo. Con el ancho atado al
+   contenedor, min-height solo puede hacer lo que dice: subir el ALTO.
+   Y el alto minimo hace falta: encima de la foto va el titular del
+   destacado con su entradilla, y a 16/10 en un telefono la caja se quedaba
+   en 210px y el texto se salia por arriba y por abajo. */
+.blog-dest-foto {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  min-height: 340px;
+}
+
+@media (min-width: 700px) {
+  .blog-dest-foto {
+    aspect-ratio: 21 / 9;
+  }
+}
+/* ---------- destacado ----------
+   El texto va encima de la imagen, como en la referencia. El velo oscuro va
+   de transparente a casi negro para que el titular se lea sobre cualquiera de
+   las seis portadas, claras u oscuras. */
+.blog-destacado {
+  position: relative;
+  display: block;
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  text-decoration: none;
+  isolation: isolate;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, .05);
+  transition: transform .3s var(--ease), box-shadow .3s var(--ease);
+}
+
+.blog-destacado:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 34px 70px -30px rgba(15, 23, 42, .35);
+}
+
+.blog-destacado .blog-foto {
+  transition: transform .5s var(--ease);
+}
+
+.blog-destacado:hover .blog-foto {
+  transform: scale(1.03);
+}
+
+.blog-destacado::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top,
+      rgba(8, 10, 22, .88) 0%,
+      rgba(8, 10, 22, .62) 32%,
+      rgba(8, 10, 22, .12) 62%,
+      rgba(8, 10, 22, 0) 100%);
+  pointer-events: none;
+}
+
+.blog-destacado-txt {
+  position: absolute;
+  inset: auto 0 0 0;
+  z-index: 1;
+  padding: clamp(1.5rem, 3.4vw, 2.8rem);
+  max-width: 62ch;
+}
+
+.blog-destacado h2 {
+  font-family: var(--display);
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
+  font-weight: 800;
+  line-height: 1.13;
+  letter-spacing: -.032em;
+  text-wrap: balance;
+  color: #fff;
+  margin: .85rem 0 .6rem;
+}
+
+.blog-destacado p {
+  font-size: 15px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, .74);
+  max-width: 56ch;
+}
+
+/* sobre la foto, la etiqueta y el pie cambian de color */
+.blog-destacado .blog-tag {
+  color: #fff;
+  background: rgba(15, 23, 42, .18);
+  backdrop-filter: none;
+}
+
+.blog-destacado .blog-pie {
+  border-top-color: rgba(255, 255, 255, .16);
+  margin-top: 1.3rem;
+  padding-top: 1.1rem;
+}
+
+.blog-destacado .blog-autor {
+  color: #fff;
+}
+
+.blog-destacado .blog-lectura {
+  color: rgba(255, 255, 255, .6);
+}
+
+/* ---------- rejilla ---------- */
+.blog-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(1.1rem, 2.2vw, 1.8rem);
+  margin-top: clamp(1.5rem, 3vw, 2.2rem);
+}
+
+.blog-card {
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: .8rem .8rem 1.3rem;
+  text-decoration: none;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, .04);
+  transition: border-color .3s var(--ease), transform .3s var(--ease), box-shadow .3s var(--ease);
+}
+
+.blog-card:hover {
+  border-color: var(--line-strong);
+  transform: translateY(-4px);
+  box-shadow: 0 28px 56px -28px rgba(15, 23, 42, .28);
+}
+
+/* La foto se acerca un poco al pasar por encima. El recorte lo hace el
+   contenedor para que la imagen no se salga de las esquinas. */
+.blog-card-foto .blog-foto {
+  transition: transform .5s var(--ease);
+}
+
+.blog-card:hover .blog-card-foto .blog-foto {
+  transform: scale(1.045);
+}
+
+.blog-card-txt {
+  padding: 1rem .5rem 0;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.blog-card h3 {
+  font-family: var(--display);
+  font-size: 1.05rem;
+  font-weight: 750;
+  line-height: 1.32;
+  letter-spacing: -.02em;
+  color: var(--ink);
+  margin: .7rem 0 .5rem;
+  text-wrap: balance;
+}
+
+.blog-card p {
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+  flex: 1;
+}
+
+/* ---------- etiqueta y pie de tarjeta ---------- */
+.blog-tag {
+  display: inline-block;
+  /* Dentro de la tarjeta es hijo de un flex en columna: sin esto se estiraba
+     a todo el ancho y parecía una barra, no una etiqueta. */
+  align-self: flex-start;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .03em;
+  color: var(--violet);
+  background: var(--violet-soft);
+  border-radius: 99px;
+  padding: .3rem .7rem;
+}
+
+.blog-pie {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  margin-top: 1.1rem;
+  padding-top: .95rem;
+  border-top: 1px solid var(--line);
+}
+
+.blog-autor {
+  font-size: 12.5px;
+  font-weight: 650;
+  color: var(--ink);
+}
+
+.blog-lectura {
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--ink-faint);
+  white-space: nowrap;
+}
+
+/* ---------- sin resultados ---------- */
+.blog-vacio {
+  display: none;
+  text-align: center;
+  padding: 3rem 0 1rem;
+  font-size: 15px;
+  color: var(--ink-soft);
+}
+
+.blog-vacio.on {
+  display: block;
+}
+
+@media (max-width: 900px) {
+  .blog-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* Aqui habia dos reglas sobrantes de cuando el destacado era una rejilla de
+     dos columnas —foto a un lado, texto al otro—. Ya no lo es: hoy es un solo
+     bloque con el texto ENCIMA de la foto.
+       · grid-template-columns sobre .blog-destacado no hacia nada, porque el
+         elemento es display:block.
+       · padding-right: 0 si hacia. En la maqueta vieja el texto tenia su
+         propia columna y no necesitaba margen a la derecha; en esta va sobre
+         la imagen, asi que quitarselo dejaba el titular, la entradilla y la
+         linea de fecha pegados al canto de la tarjeta. Medido en 375px: el
+         texto llegaba a 355 y la tarjeta terminaba en 355. Sin un pixel.
+     Al borrarlas vuelve el padding parejo del clamp de .blog-destacado-txt. */
+}
+
+@media (max-width: 560px) {
+  .blog-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ==========================================
+   TIMELINE DEL PROCESO (DISEÑO WEB Y OTRAS)
+   ========================================== */
+
+/* Timeline del proceso fluido con scroll-reveal */
+.paso {
+  opacity: 0.35;
+  transform: translateY(24px);
+  transition: opacity 0.75s cubic-bezier(0.215, 0.61, 0.355, 1),
+              transform 0.75s cubic-bezier(0.215, 0.61, 0.355, 1),
+              border-color 0.5s ease;
+}
+/* Aquí vivía .paso-activo, que ponía assets/diseno-web.js al entrar un .paso
+   en pantalla. Nunca se aplicó a nada: el único sitio con elementos .paso es
+   /kaiva-blogs-vista/branding/, y esa página no cargaba ese script; la que sí lo cargaba,
+   /kaiva-blogs-vista/diseno-web/, no tiene ni un .paso. El script se borró con la regla.
+   Quien anima los .paso de branding es el mecanismo .reveal → .dentro de más
+   arriba, que sí funciona (comprobado contra producción el 2026-08-05). */
+
+/* 5. Revelación elegante del Hero de Diseño Web */
+.diseno-web-hero h1 {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.diseno-web-hero h1 span.line-wrap {
+  display: block;
+  overflow: hidden;
+  line-height: 1.2;
+}
+.diseno-web-hero h1 span.line {
+  display: block;
+  transform: translateY(100%);
+  animation: revealLine 1.1s cubic-bezier(0.19, 1, 0.22, 1) forwards;
+}
+
+@keyframes revealLine {
+  to {
+    transform: translateY(0);
+  }
+}
+
+.diseno-web-hero .lead {
+  opacity: 0;
+  transform: translateY(18px);
+  animation: revealFade 1s cubic-bezier(0.215, 0.61, 0.355, 1) 0.35s forwards;
+}
+.diseno-web-hero .hero-ctas {
+  opacity: 0;
+  transform: translateY(18px);
+  animation: revealFade 1s cubic-bezier(0.215, 0.61, 0.355, 1) 0.5s forwards;
+}
+.diseno-web-hero .hero-note {
+  opacity: 0;
+  transform: translateY(18px);
+  animation: revealFade 1s cubic-bezier(0.215, 0.61, 0.355, 1) 0.65s forwards;
+}
+
+@keyframes revealFade {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Aquí vivía el bloque .dark-section, unas 165 líneas del sistema visual
+   viejo ("estilo Cuberto"): fondo #08070d propio, sus tarjetas, su cierre y
+   sus botones. Ninguna página lo usaba — cero coincidencias en todo el HTML.
+   Lo reemplaza .section--dark de más arriba, que en vez de reescribir cada
+   componente redefine los tokens de color en su ámbito. Se borra para que
+   nadie construya encima de un sistema muerto. */
+
+/* Footer oscuro en sincronía */
+.dark-footer {
+  background: #06050a;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  color: rgba(255, 255, 255, 0.5) !important;
+  padding-block: clamp(2rem, 4vw, 3rem);
+  margin-top: 0 !important;
+}
+
+/* El color del pie oscuro se declaraba en el <footer> y se heredaba. Pero
+   .pie p y .pie a lo ponen en el propio parrafo y en el propio enlace, y eso
+   gana a la herencia: el texto tomaba el gris del tema claro. Con
+   --ink-faint (#94a3b8) el resultado pasaba de casualidad —un gris claro
+   sobre casi negro contrasta— y al corregir ese token por el fallo del pie
+   CLARO, el pie oscuro bajo a 2,68:1. Se declara aqui, sobre el elemento
+   correcto, en vez de depender de que un token sirva para las dos caras. */
+.dark-footer p,
+.dark-footer a {
+  color: rgba(255, 255, 255, 0.72) !important;
+}
+
+.dark-footer a {
+  color: rgba(255, 255, 255, 0.78) !important;
+}
+
+.dark-footer a:hover {
+  color: #fff !important;
+}
+
+
+/* ===================== ÍNDICE LATERAL DEL ARTÍCULO =====================
+   Lo construye /kaiva-blogs-vista/assets/indice-blog.js leyendo los <h2>; aquí solo va el
+   aspecto. El artículo mide 720px dentro de un .wrap de 1380, así que la
+   columna de la derecha cabe sin encoger la lectura: la medida del texto
+   no se toca, que es lo que importa en un artículo largo. */
+
+.con-indice {
+  position: relative;
+}
+
+/* Hasta 1100px el índice no existe. En una pantalla estrecha un panel
+   pegajoso se come el alto justo cuando menos sobra, y ahí el gesto
+   natural es rodar. */
+@media (min-width: 1100px) {
+  .con-indice {
+    display: grid;
+    grid-template-columns: minmax(0, 720px) 1fr;
+    gap: clamp(2.5rem, 5vw, 5rem);
+    align-items: start;
+  }
+
+  .indice {
+    position: sticky;
+    top: 7rem;
+    max-height: calc(100vh - 10rem);
+    overflow-y: auto;
+    padding-left: 1.6rem;
+    border-left: 1px solid var(--line);
+    /* Entra un poco más abajo del titular para no competir con él. */
+    margin-top: 9rem;
+  }
+}
+
+.indice {
+  display: none;
+}
+
+@media (min-width: 1100px) {
+  .indice {
+    display: block;
+  }
+}
+
+.indice-tit {
+  font-family: var(--display);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  margin-bottom: 1rem;
+}
+
+.indice ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: .1rem;
+}
+
+.indice a {
+  display: block;
+  position: relative;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--ink-faint);
+  text-decoration: none;
+  padding: .45rem 0 .45rem .9rem;
+  transition: color .2s var(--ease);
+  text-wrap: pretty;
+}
+
+/* La barrita de la izquierda es el indicador de posición. Va siempre
+   presente y transparente para que al activarse no empuje el texto. */
+.indice a::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: .55rem;
+  bottom: .55rem;
+  width: 2px;
+  border-radius: 2px;
+  background: transparent;
+  transition: background .2s var(--ease);
+}
+
+.indice a:hover {
+  color: var(--ink);
+}
+
+.indice a:hover::before {
+  background: var(--line-strong);
+}
+
+.indice a.activo {
+  color: var(--violet-ink);
+  font-weight: 600;
+}
+
+.indice a.activo::before {
+  background: var(--violet);
+}
+
+.indice a:focus-visible {
+  outline: 2px solid var(--violet);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+/* Al saltar a una sección, el título no debe quedar pegado al borde
+   superior ni tapado por el nav fijo. */
+.articulo h2 {
+  scroll-margin-top: 6.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .indice a,
+  .indice a::before {
+    transition: none;
+  }
+}
+
+/* ===================== CUÁNDO VALE LA PENA A LA MEDIDA =====================
+   Dos columnas: el argumento a la izquierda y la ilustración a la derecha.
+   El texto manda — la ilustración es lo que cede cuando falta espacio, y
+   desaparece del todo en pantallas donde solo estorbaría. */
+
+.medida {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(2.5rem, 5vw, 4rem);
+  align-items: center;
+}
+
+@media (min-width: 960px) {
+  .medida {
+    /* La columna del texto ya no va a 44rem fijos. Lo era para que los
+       renglones no se hicieran incomodos de leer, pero 44rem son 704px y a
+       960-1100px de ventana no queda casi nada para la otra columna: medido a
+       1024, la del texto se llevaba 704 de los 927 y a la ilustracion le
+       quedaban 172, con lo que el panel (que mide 289 de minimo) se salia por
+       la derecha hasta 1026 y la pagina entera cogia scroll horizontal.
+       Con fracciones las dos columnas ceden a la vez. La medida de lectura
+       sigue protegida donde importa: los parrafos de .medida-txt ya llevan su
+       propio max-width de 46ch. */
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  }
+}
+
+.medida-txt > p {
+  color: var(--ink-soft);
+  font-size: 1rem;
+  line-height: 1.72;
+  max-width: 46ch;
+}
+
+.medida-txt > p + p {
+  margin-top: 1rem;
+}
+
+.medida-h2 {
+  font-family: var(--display);
+  font-size: clamp(1.9rem, 4.2vw, 3rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+  margin-bottom: 1.4rem;
+  max-width: 15ch;
+}
+
+/* El subrayado va con gradiente y no con border-bottom para que quede
+   despegado de las letras y no choque con las descendentes (la "p" de
+   "pena", la "j"). */
+.medida-sub {
+  color: var(--violet);
+  background-image: linear-gradient(var(--violet), var(--violet));
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 100% 3px;
+  padding-bottom: .12em;
+}
+
+/* Etiqueta con la línea que se estira hasta el borde. La línea es un
+   pseudo-elemento flexible: así el texto puede cambiar de largo sin que
+   haya que recalcular nada. */
+.medida-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 2.4rem 0 1.1rem;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  max-width: none;
+}
+
+.medida-eyebrow::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--line-strong);
+  opacity: .55;
+}
+
+.medida-lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: .7rem;
+}
+
+.medida-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.05rem 1.2rem;
+  border-radius: 14px;
+  background: rgba(130, 66, 245, .045);
+}
+
+.medida-ico {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 11px;
+  background: #fff;
+  color: var(--violet);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, .06);
+}
+
+.medida-cuerpo b {
+  display: block;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--ink);
+  margin-bottom: .18rem;
+  text-wrap: pretty;
+}
+
+/* <s> sin tachado: se usa por brevedad en el marcado, el estilo lo anula. */
+.medida-cuerpo s {
+  display: block;
+  text-decoration: none;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+  text-wrap: pretty;
+}
+
+.medida-arte {
+  display: none;
+}
+
+/* La ilustración solo aparece cuando hay sitio de sobra. Debajo de 960px el
+   texto ocupa el ancho completo y una imagen decorativa encima solo alargaría
+   el scroll antes de llegar al argumento. */
+@media (min-width: 960px) {
+  .medida-arte {
+    display: block;
+    justify-self: center;
+  }
+
+  .medida-arte img {
+    display: block;
+    width: 100%;
+    max-width: 30rem;
+    height: auto;
+  }
+
+  .sw-panel {
+    width: 100%;
+    max-width: 30rem;
+  }
+}
+
+/* ---- Panel de "a la medida", dibujado ---------------------------------
+   Sustituye una ilustración .webp de fondo casi blanco que rechinaba sobre
+   esta sección negra. Todo son superficies elevadas del propio fondo
+   (blanco a muy baja opacidad) más el morado de marca: nada de blanco
+   opaco, que es lo que hacía saltar la imagen anterior. */
+.sw-panel {
+  background: #fff;
+  border: 1px solid var(--line-strong);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow:
+    0 30px 70px -24px rgba(0, 0, 0, .85),
+    0 0 60px -22px rgba(130, 66, 245, .45);
+}
+
+.sw-panel-bar {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+  padding: .7rem .95rem;
+  background: #fafafb;
+  border-bottom: 1px solid var(--line);
+}
+
+.sw-panel-bar i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .16);
+  flex: none;
+}
+
+.sw-panel-bar span {
+  margin-left: .5rem;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+.sw-panel-body {
+  padding: 1rem;
+  display: grid;
+  gap: 1rem;
+}
+
+.sw-kpis {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: .6rem;
+}
+
+.sw-kpi {
+  background: #fafafb;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: .6rem .7rem;
+}
+
+/* El KPI que importa lleva el morado: es el argumento de la sección
+   (horas que deja de perder el equipo), no un dato más. */
+.sw-kpi-alto {
+  background: rgba(130, 66, 245, .08);
+  border-color: rgba(130, 66, 245, .3);
+}
+
+.sw-kpi-lbl {
+  display: block;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.sw-kpi b {
+  display: block;
+  margin-top: .15rem;
+  font-family: var(--display);
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: -.02em;
+  color: var(--ink);
+}
+
+.sw-kpi-alto b {
+  color: var(--violet);
+}
+
+.sw-grafica svg {
+  display: block;
+  width: 100%;
+  height: 96px;
+}
+
+/* La curva se dibuja sola al entrar. 520 es holgado para la longitud real
+   del trazo; pasarse solo alarga el arranque, quedarse corto lo cortaría. */
+.sw-linea {
+  stroke-dasharray: 520;
+  stroke-dashoffset: 520;
+  animation: swTrazo 1.8s var(--ease) .25s forwards;
+}
+
+.sw-area {
+  opacity: 0;
+  animation: swArea .9s var(--ease) 1.1s forwards;
+}
+
+@keyframes swTrazo {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes swArea {
+  to { opacity: 1; }
+}
+
+.sw-filas {
+  display: grid;
+  gap: .55rem;
+}
+
+.sw-fila {
+  display: grid;
+  grid-template-columns: 5.2rem 1fr;
+  align-items: center;
+  gap: .7rem;
+}
+
+.sw-fila span {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+.sw-fila i {
+  display: block;
+  height: 6px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, .07);
+  position: relative;
+  overflow: hidden;
+}
+
+.sw-fila i::after {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--w, 50%);
+  border-radius: inherit;
+  background: linear-gradient(90deg, #8242f5, #a679ff);
+  transform-origin: left;
+  transform: scaleX(0);
+  animation: swBarra 1s var(--ease) .5s forwards;
+}
+
+@keyframes swBarra {
+  to { transform: scaleX(1); }
+}
+
+/* Sin movimiento si el sistema lo pide: el panel se ve igual, ya dibujado. */
+@media (prefers-reduced-motion: reduce) {
+
+  .sw-linea,
+  .sw-area,
+  .sw-fila i::after {
+    animation: none;
+  }
+
+  .sw-linea { stroke-dashoffset: 0; }
+  .sw-area { opacity: 1; }
+  .sw-fila i::after { transform: scaleX(1); }
+}
+
+/* ============================================================
+   KIT DE RECURSOS VISUALES
+   ============================================================
+   No somos ilustradores, y no hace falta serlo: lo que hace atractivas a las
+   piezas de referencia (portfolios de diseñadores en Pinterest/Dribbble) casi
+   nunca es dibujo — es tipografía tratada como objeto gráfico. Cinco recursos,
+   reutilizables en las tres páginas de servicio y en el blog.
+
+   Los cinco heredan var(--violet) e var(--ink), así que dentro de
+   .section--dark y .section--violet se re-tematizan solos: no hay versión
+   oscura de cada uno que mantener aparte. */
+
+/* ---- 1. Marca: resalta la palabra que carga la frase -------------------
+   El recurso más repetido de todas las referencias: "From Junior to Senior",
+   "you have questions?". Un bloque de color detrás de una palabra. Se aplica
+   a un <mark> o <span class="marca"> dentro de un titular. */
+.marca {
+  background: var(--violet-soft);
+  color: var(--violet-ink);
+  padding: .05em .28em;
+  border-radius: .28em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+/* Variante sólida, para cuando el titular necesita más peso que el tinte. */
+.marca-solida {
+  background: var(--violet);
+  color: #fff;
+  padding: .05em .3em;
+  border-radius: .28em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+/* ---- 2. Sello: etiqueta rotada, como pegada encima ----------------------
+   El "SALE", "#02", "01/09" de las referencias. Rotación fija y pequeña — no
+   tanto que parezca torcido por accidente. */
+.sello {
+  display: inline-flex;
+  align-items: center;
+  gap: .35em;
+  font-family: var(--display);
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--ink);
+  background: #fff;
+  border: 1.5px solid var(--line-strong);
+  padding: .4em .75em;
+  border-radius: 8px;
+  transform: rotate(-3deg);
+  box-shadow: 0 6px 16px -6px rgba(15, 23, 42, .18);
+}
+
+.sello.sello-violeta {
+  background: var(--violet);
+  border-color: var(--violet);
+  color: #fff;
+  transform: rotate(3deg);
+}
+
+/* ---- 3. Cifra fantasma: número gigante de fondo -------------------------
+   Ordena la lectura de una sección sin añadir texto. Va como hermano del
+   contenido real, con position:absolute y el padre en position:relative. */
+.cifra-fantasma {
+  position: absolute;
+  top: -.15em;
+  right: clamp(.5rem, 3vw, 2rem);
+  font-family: var(--display);
+  font-size: clamp(5rem, 14vw, 11rem);
+  font-weight: 800;
+  line-height: 1;
+  color: var(--ink);
+  opacity: .05;
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+}
+
+/* El contenido real necesita quedar por encima de la cifra. */
+.cifra-fantasma+* {
+  position: relative;
+  z-index: 1;
+}
+
+/* ---- 4. Malla de puntos: textura de fondo -------------------------------
+   Cualquier bloque pide la trama con una sola clase, en vez de reescribir el
+   degradado radial cada vez. El patrón venía de .serv-card::after, la esquina
+   punteada de las tarjetas del cruce de servicios; esas tarjetas ya no
+   existen y este es lo que quedó de ellas. */
+.malla-puntos {
+  position: relative;
+}
+
+.malla-puntos::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle, currentColor 1.2px, transparent 1.2px);
+  background-size: 16px 16px;
+  color: var(--violet);
+  opacity: .18;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Máscara en degradado: la trama se desvanece hacia el centro, para que no
+   compita con el texto que vaya encima. */
+.malla-puntos.malla-desvanece::before {
+  -webkit-mask-image: radial-gradient(ellipse at center, transparent 30%, #000 85%);
+  mask-image: radial-gradient(ellipse at center, transparent 30%, #000 85%);
+}
+
+/* ---- 5. Subrayado a mano: un trazo SVG bajo una palabra -----------------
+   La anotación de las referencias (flechas, círculos, subrayados torcidos)
+   sin dibujar nada: un único trazo curvo bajo el texto, dibujado con
+   background-image en línea. Va en un <span>. */
+.subrayado {
+  position: relative;
+  white-space: nowrap;
+}
+
+.subrayado::after {
+  content: '';
+  position: absolute;
+  left: -.05em;
+  right: -.05em;
+  bottom: -.12em;
+  height: .22em;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 12' preserveAspectRatio='none'%3E%3Cpath d='M1 8.5 Q 25 2 50 6 T 99 4' fill='none' stroke='%238242f5' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  pointer-events: none;
+}
+

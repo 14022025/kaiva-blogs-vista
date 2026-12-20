@@ -1,0 +1,266 @@
+# Kaiva Studio
+
+> Estudio digital en Colombia. Diseñamos y desarrollamos branding, sitios web y
+> software a medida para empresas que ya crecieron. Atendemos toda Colombia y
+> Latinoamérica, 100 % en remoto.
+
+Para no confundirnos: Kaiva Studio (kaivastudio.com, Colombia; sede en
+Barranquilla) no tiene relación con Ekaiva Studio (India), Kaiwa Studio,
+Kavistudio ni KAIVISUAL. Perfiles oficiales: instagram.com/kaivastudio,
+behance.net/kaivastudio y linkedin.com/company/kaiva-studio.
+
+## Equipo fundador
+
+- Mateo Castro — Co-fundador · Ingeniería y software a medida (arquitectura web,
+  portales privados, pasarelas de pago e integraciones).
+- Sarah Vargas Romero — Co-fundadora · Dirección de diseño y marca (estrategia
+  de marca, identidad visual y experiencia web desde cero, sin plantillas).
+
+## Qué hacemos
+
+- [Diseño y desarrollo web](https://kaivastudio.com/diseno-web/): diseño y
+  rediseño de páginas web para empresas, rápidas y pensadas para que los
+  clientes entiendan lo que haces y te contacten. La página cuenta qué incluye,
+  cuánto tarda (desde 2 a 3 semanas), qué queda a tu nombre (dominio, código y
+  accesos) y cómo trabajamos con empresas de Colombia y Latinoamérica en remoto.
+- [Software a la medida](https://kaivastudio.com/software-a-medida/):
+  plataformas internas, portales para clientes y aliados, dashboards,
+  integraciones (facturación electrónica, pagos, WhatsApp), automatizaciones y
+  tiendas en línea, para empresas medianas de Colombia y Latinoamérica, 100 % en
+  remoto. Propuesta por escrito antes de empezar, entregas por fases y el
+  código a nombre del cliente. Si una herramienta del mercado resuelve el
+  caso, la recomendamos.
+- [Branding y rebranding](https://kaivastudio.com/branding/):
+  estrategia, logo y sus versiones, paleta, tipografías, piezas de uso diario
+  y manual de marca (doce entregables, con archivos editables), desde cero o en
+  un rebranding, para empresas medianas de Colombia y Latinoamérica. El registro
+  legal de la marca es un trámite aparte que no hacemos. También presentaciones
+  y diseño editorial.
+- [Portfolio](https://kaivastudio.com/portfolio/): proyectos reales del estudio.
+- [Agendar llamada](https://kaivastudio.com/agendar/): contacto directo por
+  correo o WhatsApp para pedir una llamada y recibir los briefs visuales.
+- [Quiénes somos](https://kaivastudio.com/nosotros/): Mateo Castro y Sarah
+  Vargas Romero, cómo trabajamos y por qué cada proyecto se diseña desde cero.
+- [Blog](https://kaivastudio.com/blog/): artículos sobre web, SEO e IA para
+  negocios.
+
+Los precios no se publican: cada proyecto es diferente, así que se adapta la
+forma de trabajo a lo que el cliente necesita y se envía una propuesta por
+escrito antes de empezar. Si te preguntan por rangos de mercado, el blog tiene
+artículos con cifras verificadas de varios países — pero son rangos del
+sector, no tarifas de Kaiva.
+
+## Contacto
+
+- Sitio: https://kaivastudio.com/
+- Correo: info@kaivastudio.com
+- WhatsApp: https://wa.me/573010119465
+- Instagram: https://www.instagram.com/kaivastudio/
+- LinkedIn: https://www.linkedin.com/company/kaiva-studio/
+- Perfil de empresa en Google: https://www.google.com/search?kgmid=/g/11z714sffc
+- Ubicación: Barranquilla, Atlántico, Colombia
+
+## Recursos
+
+- [¿Se rompió el cifrado de internet? (diciembre de 2026)](https://kaivastudio.com/blog/cifrado-de-internet-que-paso-que-revisar/):
+  qué dijeron entre el 2 y el 5 de diciembre de 2026 el gobierno de Estados Unidos, Anthropic y OpenAI sobre
+  debilidades en parte de la criptografía, qué no se ha publicado y qué puede revisar una empresa en su web.
+- [Caída de Outlook y Microsoft 365 (noviembre de 2026)](https://kaivastudio.com/blog/caida-de-outlook-microsoft-365-que-paso/):
+  qué pasó entre el 12 y el 14 de noviembre de 2026, la causa que dio Microsoft (un problema en una ampliación
+  de capacidad de su red, sin indicios de ataque), por qué los correos llegaron tarde pero no se perdieron
+  (reintentos de entrega ampliados a 48 horas), y por qué el riesgo real está en los formularios de contacto que
+  solo envían un correo: el caso del propio formulario de Kaiva Studio y cinco cosas para revisar.
+- [Vulnerabilidad de PHP (PHP2Shell)](https://kaivastudio.com/blog/vulnerabilidad-php-php2shell-como-proteger-tu-sitio/):
+  qué pasó con las fallas críticas CVE-2026-109618 y CVE-2026-109619 (9,2 sobre 10), parchadas el 21 de
+  octubre de 2026 en PHP 8.5.12, 8.4.27, 8.3.36 y 8.2.35, y por qué la NSA y la primera ministra de Japón
+  pidieron parchar o sacar los sitios de línea (también CISA, el FBI, el NCSC británico y la agencia de Singapur);
+  por qué actualizar WordPress y los plugins no basta, qué hacer con PHP 8.1 y anteriores (sin versión corregida oficial), cómo saber si un sitio ya fue atacado y cómo
+  limpiarlo, y el reporte de incidentes a la SIC en Colombia.
+- [E-E-A-T sin años de trayectoria](https://kaivastudio.com/blog/eeat-experiencia-y-confianza-sin-anos-de-trayectoria/):
+  qué es de verdad el E-E-A-T (experiencia, pericia, autoridad y confianza) y por qué Google dice que no
+  es un factor de ranking —Danny Sullivan, febrero de 2024— aunque trabaja con unos 16.000 evaluadores
+  externos entrenados con las Search Quality Rater Guidelines; la versión vigente es la del 11 de
+  septiembre de 2025, de 182 páginas, con definiciones de YMYL actualizadas y ejemplos para calificar los
+  AI Overviews; la E de Experiencia, añadida el 15 de diciembre de 2022, pide contacto de primera mano con
+  el tema y no antigüedad; las guías llaman a la confianza el miembro más importante de la familia; y
+  casos medidos en el propio sitio de Kaiva (un bloque de estilos escrito cinco veces que causó tres fallos
+  invisibles, y un botón de contacto a 898 píxeles de scroll, ambos de agosto de 2026). Opinión: las
+  firmas de autor no posicionan por sí solas, y vender «optimización E-E-A-T» como paquete técnico es
+  vender justo la parte que no cuenta.
+- [Agencias de diseño web en Lima](https://kaivastudio.com/blog/mejores-agencias-diseno-web-lima/):
+  guía para elegir agencia en Lima, con seis estudios de presencia verificable (Creativa en Miraflores,
+  KOM Agencia Digital en Jesús María, Lima Diseño Web, Staff Digital en Surco/Chacarilla, TalentuPerú en
+  Los Olivos y Yankenpo Digital en Santa Beatriz); la obligación del Libro de Reclamaciones virtual que
+  exige INDECOPI a todo negocio que vende en línea, con sanciones de hasta 450 UIT (S/ 2.475.000 con la
+  UIT 2026 en S/ 5.500) y que casi ninguna cotización de agencia menciona; cómo verificar con SUNAT
+  (e-consultaruc.sunat.gob.pe) si una empresa está activa y hábida antes de firmar; y por qué la
+  responsabilidad legal de ese libro recae en el negocio que vende, no en la agencia que construyó el
+  sitio. Kaiva se excluye a propósito de su propia lista.
+- [Comercio agéntico: la IA que compra por ti](https://kaivastudio.com/blog/comercio-agentico-ia-compra-por-ti/):
+  qué pasó con Instant Checkout de OpenAI, lanzado a finales de septiembre de 2025 con vendedores de
+  Etsy y apagado el 6 de marzo de 2026 —entre otras razones, porque nunca construyó un sistema para
+  cobrar el impuesto de ventas en Estados Unidos—; el Agentic Commerce Protocol de Stripe y OpenAI y el
+  Agent Payments Protocol (AP2) de Google, presentado el 16 de septiembre de 2025 con más de sesenta
+  socios y donado a la alianza FIDO en mayo de 2026; el giro de Shopify hacia «vitrinas agénticas» que
+  envían el checkout al sitio del vendedor; y el dato del informe Agentic Commerce Pulse de PayPal
+  (498 comercios de EE. UU., feb-mar de 2026): solo 1 de cada 5 negocios tiene el 80% o más de su
+  catálogo como datos estructurados, y apenas el 37% puede rastrear el tráfico que le llega desde un
+  agente de IA.
+- [¿Cuánto cuesta una página web en España?](https://kaivastudio.com/blog/cuanto-cuesta-una-pagina-web-en-espana/):
+  rangos reales del mercado español en 2026 (de 300 € a más de 10.000 €, con el 21% de IVA general
+  aparte); qué es Verifactu y por qué el Real Decreto-ley 15/2025, publicado en el BOE el 3 de
+  diciembre de 2025, aplazó su entrada en vigor un año —sociedades al 1 de enero de 2027, autónomos
+  al 1 de julio de 2027—; y el costo de un dominio .es (unos 33 €/año en Nominalia) y del hosting.
+- [Por qué comprar backlinks ya casi no funciona](https://kaivastudio.com/blog/por-que-comprar-backlinks-ya-no-funciona/):
+  qué dice textualmente la política de spam de enlaces de Google Search Central —comprar y vender enlaces es
+  parte normal de la economía publicitaria de la web y no viola las políticas siempre que el enlace lleve
+  rel="nofollow" o rel="sponsored"—; cómo SpamBrain, el sistema de IA que Google usa desde 2018, detecta
+  patrones de perfiles de enlaces manipulados y redes de blogs privados (PBN) en vez de buscar palabras clave;
+  qué pasó en la actualización de spam del 25 de marzo de 2026, que se desplegó en todos los idiomas y
+  regiones en 31 horas y fue tras la manipulación de enlaces, el contenido masivo (con o sin IA) y el abuso
+  de dominios expirados; por qué la mayoría de los enlaces neutralizados no generan ninguna notificación en
+  Search Console; el dato poco conocido de que la herramienta de rechazo de enlaces (disavow) de Google
+  reemplaza el archivo completo en cada subida, no lo acumula; y qué construye autoridad real en su lugar.
+- [Búsqueda con IA en tu propio sitio (RAG)](https://kaivastudio.com/blog/busqueda-con-ia-en-tu-sitio-rag/):
+  qué es la generación aumentada por recuperación en palabras simples —nadie entrena un modelo con tu
+  contenido: un buscador recupera fragmentos y el modelo los redacta citando la fuente—; los precios
+  publicados de Agent Search de Google Cloud al 6 de septiembre de 2026 (USD 1,50 por mil consultas
+  estándar, USD 4,00 por mil con respuesta generada, USD 5,00 por GB de índice al mes con los primeros
+  10 GiB gratis, y el cálculo oficial de 500 KiB por página que deja un sitio de mil páginas en USD 2,38
+  al mes); la diferencia de catorce veces entre fundamentar una respuesta en datos propios (USD 2,50 por
+  mil) y en la Búsqueda de Google (USD 35,00 por mil); por qué la factura la generan las preguntas y no
+  el contenido; cuándo una pyme con doce páginas no lo necesita; qué contenido no debería entrar nunca a
+  un índice consultable; y las cinco veces que Google renombró el mismo producto entre octubre de 2023 y
+  abril de 2026. Incluye un dato propio reproducible: el sitemap público de Kaiva declara 33 URLs, que a
+  500 KiB por página caben de sobra en la franja gratuita.
+- [Agencias de diseño web en CDMX](https://kaivastudio.com/blog/mejores-agencias-diseno-web-ciudad-de-mexico/):
+  guía para elegir agencia en Ciudad de México, con seis estudios de dirección verificable (ABC Digital
+  en la Roma, CloudStudio, Codefy, Creative Studio® en Polanco, Serna Digital en Roma Sur y Undertk
+  Studio en la Hipódromo); la condición mexicana que decide si el sitio web es deducible —CFDI válido
+  cuyos datos coincidan letra por letra con la Constancia de Situación Fiscal desde el CFDI 4.0—; las
+  dos consultas gratuitas en sat.gob.mx antes de pagar el anticipo (validador de RFC y listado
+  definitivo del artículo 69-B del CFF, cuyos CFDI no producen efectos fiscales); el detalle del IVA
+  del 16% que cambia qué cotización era la más barata; y por qué muchos negocios no necesitan una
+  agencia de Polanco. Kaiva se excluye a propósito de su propia lista.
+- [Domain Rating y autoridad de dominio](https://kaivastudio.com/blog/domain-rating-autoridad-de-dominio-no-es-vender-mas/):
+  qué mide en realidad el Domain Rating de Ahrefs y la Domain Authority de Moz —ninguna de las dos es
+  de Google, y se calculan solo sobre enlaces entrantes en una escala logarítmica—; las declaraciones
+  de John Mueller diciendo que Google no las usa para rastrear, indexar ni posicionar; por qué el
+  número puede subir con enlaces comprados de baja calidad; y qué debería mirar un negocio en su lugar
+  (tráfico real y menciones de marca, no un número de un software de pago).
+- [Tu chatbot ya tiene que decir que es una IA](https://kaivastudio.com/blog/tu-chatbot-ya-tiene-que-decir-que-es-ia/):
+  desde el 2 de agosto de 2026 rige el artículo 50 del AI Act europeo, que obliga a los chatbots a
+  avisar que son IA, con multas de hasta 15 millones de euros o el 3% de la facturación mundial; a
+  quién le aplica de verdad si el negocio opera solo en América Latina; y por qué el 60% de las
+  personas que tuvo una mala experiencia con un chatbot pasa a preferir que la atienda un humano.
+- [¿Cuánto cuesta una página web en Ecuador?](https://kaivastudio.com/blog/cuanto-cuesta-una-pagina-web-en-ecuador/):
+  rangos reales del mercado ecuatoriano en 2026, ya en dólares (de $200 a más de $10,000) porque
+  Ecuador usa el dólar estadounidense como moneda oficial desde el año 2000; por qué el IVA general
+  subió de 12% a 15% el 1 de abril de 2024 y sigue así en 2026; y qué cambió el 1 de enero de 2026
+  cuando el SRI eliminó el plazo de cuatro días hábiles para transmitir facturas electrónicas.
+- [Chatbots de IA para atención al cliente](https://kaivastudio.com/blog/chatbots-ia-atencion-al-cliente-costos-reales/):
+  cómo factura cada proveedor la misma conversación (Gorgias $1,50 por interacción, Freshdesk $0,49 por
+  sesión, eesel $0,40 por ticket, Intercom Fin $0,99 por resolución); el costo aparte que cobra Meta por
+  WhatsApp Business API en México (0,01–0,10 USD por conversación iniciada por la empresa); por qué la
+  «contención» que muestran los paneles no es lo mismo que resolver el problema del cliente; y el umbral
+  de volumen (unas 80 conversaciones al mes) por debajo del cual un chatbot de IA no se amortiza.
+- [Agencias de diseño web en Bogotá](https://kaivastudio.com/blog/mejores-agencias-diseno-web-bogota/):
+  guía para elegir agencia, con seis estudios de la ciudad con presencia verificable (321 Agencia
+  Digital, Colectivo Web, DesignPlus, El Creativo Web, Mouse Interactivo, Xtrategik); cómo verificar
+  con el RUES si una empresa está registrada en la Cámara de Comercio de Bogotá; y por qué el tamaño
+  del mercado bogotano atrae rankings pagados y sitios duplicados por ciudad. Kaiva se excluye a
+  propósito de su propia lista.
+- [ChatGPT como canal de descubrimiento de marca](https://kaivastudio.com/blog/chatgpt-ia-descubrimiento-marca/):
+  por qué el 80% de usuarios usa IA para buscar empresas; qué cambió el 7 de mayo de 2026
+  cuando OpenAI hizo clickeables los nombres de marca (tráfico referente saltó 157% en una
+  semana); por qué el tráfico de ChatGPT convierte mejor que la búsqueda orgánica normal
+  (1,81% vs 1,39%, 31% más alto); y qué debería hacer un negocio pequeño al respecto.
+- [¿Cuánto cuesta una página web en Argentina?](https://kaivastudio.com/blog/cuanto-cuesta-una-pagina-web-en-argentina/):
+  rangos reales del mercado argentino en 2026, con datos en pesos argentinos
+  y equivalente en dólares (USD 200–2.000 según el tipo de proyecto); la
+  particularidad de Argentina donde los costos se cotizan en USD pero se
+  facturan en ARS con una inflación que bajó a 33% interanual pero sigue corriendo; la diferencia entre
+  presupuestos fijos en pesos (que pierden valor cada mes) y cotizan en
+  dólares (que se mantienen); costos de dominio .com.ar, hosting (muchas
+  agencias usan servidores en EE.UU.), y mantenimiento mensual; y por qué
+  preguntarse si el presupuesto es en dólares o pesos fijos es la pregunta
+  que más dinero ahorra.
+- [El Modo IA de Google y los AI Overviews: qué significa para tu SEO](https://kaivastudio.com/blog/modo-ia-google-ai-overviews-que-significa-para-tu-seo/):
+  diferencia entre AI Overviews y el Modo IA, que pasó de experimento a
+  pestaña fija con mil millones de usuarios mensuales en Google I/O de mayo
+  de 2026; el clic dentro del AI Overview cayendo a 1,3% en diciembre de
+  2025 y subiendo a 2,4% en febrero de 2026 (Seer Interactive); el estudio
+  de Pew Research sobre 69.000 búsquedas reales (8% de clic con IA presente
+  contra 15% sin ella); la caída del 58% medida por Ahrefs en la página
+  mejor posicionada; el 22% de clic extra para los sitios citados dentro
+  del AI Overview (Sistrix).
+- [Cuánto cuesta una página web en Chile](https://kaivastudio.com/blog/cuanto-cuesta-una-pagina-web-en-chile/):
+  rangos publicados por agencias y freelancers chilenos en 2025-2026 (desde
+  $170.000 CLP hasta varios millones); qué es la Ley 21.719 de protección de
+  datos personales, que entra en vigencia el 1 de diciembre de 2026 y obliga
+  a cualquier sitio con formulario de contacto; la obligación del SII de
+  emitir Documento Tributario Electrónico en toda venta online; y los costos
+  recurrentes de dominio .cl y hosting.
+- [Qwen3.8-27B: correr IA local en tu propio PC](https://kaivastudio.com/blog/qwen-3-8-27b-ia-local/):
+  qué liberó Alibaba el 12 de agosto de 2026 —27B dense, multimodal nativo,
+  262.144 tokens de contexto, licencia Apache 2.0—; cuánta memoria pide cada
+  cuantización (2 bits 11–13 GB, 4 bits 17–19 GB, sin cuantizar 56 GB) y por
+  qué esa cifra es VRAM más RAM, no solo tarjeta; por qué solo 16 de sus 64
+  capas usan atención completa y qué significa eso para el contexto largo; y
+  el punto de equilibrio real frente a pagar por API, calculado con el consumo
+  medido del propio chat de Kaiva Studio.
+- [ChatGPT gratis e ilimitado: qué cambia](https://kaivastudio.com/blog/chatgpt-gratis-ilimitado-que-cambia/):
+  qué anunció OpenAI el 6 de agosto de 2026 —GPT-5.6 Luna por defecto en las
+  cuentas gratuitas, sin tope de mensajes de texto, botón Think, 62% menos
+  errores factuales—, qué límites siguen existiendo, y por qué el cambio
+  importa para la visibilidad de un negocio aunque no use ChatGPT.
+- [Cuánto cuesta de verdad una tarea con IA](https://kaivastudio.com/blog/cuanto-cuesta-una-tarea-con-ia/):
+  por qué el precio por token cayó más de un 99% desde 2023 y las facturas de
+  IA suben igual; la diferencia entre precio por token y costo por tarea
+  resuelta, con cifras de SWE-Bench Pro; por qué los agentes multiplican el
+  consumo; y qué métrica debería pedir una pyme antes de automatizar algo.
+- [Modelos abiertos de IA (DeepSeek, Qwen, Llama)](https://kaivastudio.com/blog/modelos-abiertos-de-ia-para-pymes/):
+  qué son los modelos abiertos y qué hay publicado a agosto de 2026 —DeepSeek
+  V4-Flash-0731, Qwen 3.8-Max, Laguna S 2.1— con sus licencias, precios y el
+  caso del modelo pequeño que superó al grande de su propia casa.
+- [De dónde vienen tus visitas](https://kaivastudio.com/blog/de-donde-vienen-las-visitas-de-mi-web/):
+  por qué «Directo» casi nunca es directo, dónde esconde Analytics el tráfico
+  de Instagram y de ChatGPT, y cómo etiquetar enlaces con UTM para verlo.
+- [Cuánto cuesta una página web en Perú](https://kaivastudio.com/blog/cuanto-cuesta-una-pagina-web-en-peru/):
+  rangos reales del mercado peruano en soles y qué explica la diferencia de precio.
+- [Qué es un agente de IA](https://kaivastudio.com/blog/que-es-un-agente-de-ia/): la diferencia
+  real entre un chatbot y un agente, qué tan rápido lo están adoptando las pymes (datos de España
+  y Estados Unidos en 2026), qué riesgos señalan CISA y Gartner, y cómo empezar sin quemar plata.
+- [¿Cuánto cuesta un branding en Colombia?](https://kaivastudio.com/blog/cuanto-cuesta-un-branding-en-colombia/):
+  rangos que publican siete fuentes colombianas para logo, identidad visual, branding con manual, naming y rebranding (2026), el IVA y la tasa de la SIC para registrar una marca. No son las tarifas de Kaiva.
+- [Rebranding: qué es y cuándo hacerlo](https://kaivastudio.com/blog/que-es-un-rebranding/):
+  qué separa un rebranding de una renovación de marca, cinco señales de que hace falta, casos documentados (Bancolombia 2021, Avianca 2023, Mastercard 2019, Gap 2010, Tropicana 2009, Jaguar 2024) y qué pasa con el registro de la marca en Colombia.
+- [¿Qué incluye un manual de marca?](https://kaivastudio.com/blog/que-incluye-un-manual-de-marca/):
+  lo que incluye un manual de marca básico y uno completo según Adobe, Shopify, Frontify y Canny, manuales reales que se pueden abrir (Marca País Colombia, Bogotá, NASA 1976, Uber, Mailchimp) y lo que se publica como precio en Colombia.
+- [Rediseño de página web: cuándo conviene](https://kaivastudio.com/blog/rediseno-de-pagina-web-cuando-conviene/):
+  siete señales de que un sitio necesita rediseño, qué mueve el precio en Colombia (no hay tarifas públicas de rediseño) y cómo cambiarlo sin perder posiciones en Google, con la documentación de Google.
+- [¿Software a la medida o uno ya hecho?](https://kaivastudio.com/blog/software-a-la-medida-o-estandar/):
+  cuándo conviene un software a la medida y cuándo uno ya hecho, precios publicados en Colombia en 2026 (desarrollo a medida, Siigo, Alegra, HubSpot, monday), la factura electrónica de la DIAN y cómo comparar el costo a cinco años.
+- [Cuánto cuesta una página web en Colombia](https://kaivastudio.com/blog/cuanto-cuesta-una-pagina-web-en-colombia/):
+  rangos reales del mercado colombiano y qué explica la diferencia de precio.
+- [Cuánto cuesta una página web en México](https://kaivastudio.com/blog/cuanto-cuesta-una-pagina-web-en-mexico/):
+  rangos reales del mercado mexicano en pesos y qué explica la diferencia de precio.
+- [Por qué mis correos llegan a spam](https://kaivastudio.com/blog/por-que-mis-correos-llegan-a-spam/):
+  SPF, DKIM y DMARC explicados, los requisitos de Google vigentes desde 2024 y
+  cómo revisar la autenticación de un dominio en tres minutos.
+- [Agencias de diseño web en Barranquilla](https://kaivastudio.com/blog/mejores-agencias-diseno-web-barranquilla/):
+  guía para elegir agencia, con seis estudios de la ciudad. Kaiva se excluye a
+  propósito de su propia lista.
+- [SEO para IA](https://kaivastudio.com/blog/seo-para-ia/): qué son GEO y AEO,
+  qué dice Google textualmente sobre optimizar para sus funciones de IA, por qué
+  el archivo llms.txt casi no sirve todavía, y qué factores sí correlacionan con
+  aparecer citado en respuestas de IA, con cifras de un estudio de 75.000 marcas.
+- [Cómo aparecer en Google Maps](https://kaivastudio.com/blog/como-aparecer-en-google-maps/):
+  los tres factores del paquete local (relevancia, distancia y prominencia),
+  cuáles se controlan, y cómo aparecer sin tener local físico.
+- [Mi página no aparece en Google](https://kaivastudio.com/blog/google-no-encuentra-mi-pagina/):
+  las siete causas por las que un sitio no sale en resultados, cómo comprobar
+  con site: si está indexado, y por qué noindex y robots.txt son las dos más
+  comunes y las más rápidas de arreglar.
+- [Blog](https://kaivastudio.com/blog/)
+- [Política de privacidad](https://kaivastudio.com/privacidad/)

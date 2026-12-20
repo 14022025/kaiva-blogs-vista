@@ -1,0 +1,53 @@
+# Backend (deploy separado a Bluehost)
+tool/
+
+# Dependencies
+node_modules/
+
+# Environment
+.env
+*.local
+
+# Editor
+.vscode/
+.idea/
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Build artifacts
+dist/
+dist-ssr/
+
+# Logs
+*.log
+
+# Dev server helper
+server.mjs
+
+# Source folder (already deployed to root)
+nuevo kaiva studio/
+nuevo kaiva studio.zip
+
+# Documentos de trabajo (no van al sitio)
+*.pdf
+
+# Documentacion interna de la herramienta y del despliegue.
+# ESTE REPOSITORIO ES PUBLICO: lo sirve GitHub Pages en kaivastudio.com y
+# cualquiera puede leerlo sin cuenta. Estos dos archivos traen la IP del VPS,
+# el usuario administrador, las rutas del cron y los nombres de las variables
+# de entorno de produccion. Aqui no entran.
+HERRAMIENTA-KAIVA.txt
+PENDIENTES-KAIVA-PRO.md
+
+# Claude internal
+.claude/
+
+# Copia local para probar el widget de diagnóstico contra el backend Docker
+monitor/local-test.html
+
+# Capturas en crudo de los sitios de clientes (solo el .webp final va a assets/)
+_material/
